@@ -1,0 +1,51 @@
+﻿@page "/customers"
+
+@inject UseCases.UseCaseInterfaces.IGetCustomerUseCase GetCustomerUseCase
+
+<h2>Customers</h2>
+
+@if(customers != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Middle Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Dat of Birth</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in customers)
+            {
+                <tr>
+                    <td>@item.FirstName</td>
+                    <td>@item.MiddleName</td>
+                    <td>@item.LastName</td>
+                    <td>@item.Email</td>
+                    <td>@item.DateOfBirth</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        LoadCustomers();
+    }
+    
+    List<Customer> customers = new List<Customer>();
+
+    private void LoadCustomers()
+    {
+        var result = GetCustomerUseCase.GetCustomers();
+        customers = result.Any() ? result.ToList() : new List<Customer>();
+    }
+}
+
+
+
